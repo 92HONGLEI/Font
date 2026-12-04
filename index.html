@@ -36,77 +36,123 @@
   /* 想给某款字体换到别的位置，改这里的 font-family 即可
      可选值：'xiaozhitiao' / 'banshu' / 'xingshu' / 'zhuoshu' */
 
+  :root{--ink:#253b50;--forest:#397db7;--muted:#71859a;--line:#dce7f0;--paper:#f3f7fb;--accent:#397db7;--accent-soft:#edf5fc;--green:#397db7;--green-soft:#edf5fc;--danger:#dc735c;--danger-soft:#fff3ef}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f4f4;color:#1a1a1a;line-height:1.7;padding:20px;font-size:14px}
-  .page{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 2px 20px rgba(0,0,0,.08);padding:0 0 32px}
-  .cover{background:#111;color:#fff;padding:28px 32px}
-  .cover h1{font-size:21px;letter-spacing:2px;font-weight:600}
-  .cover .en{font-size:10px;color:#888;letter-spacing:2px;margin-top:7px}
-  .body{padding:0 32px}
-  h2{font-size:14px;font-weight:700;margin:24px 0 8px;padding-left:10px;border-left:4px solid #111}
-  h3{font-size:12.5px;font-weight:600;margin:16px 0 6px;color:#333}
-  p.note{font-size:11.5px;color:#777;margin:8px 0}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
-  th{background:#111;color:#fff;font-weight:500;padding:9px;text-align:left;font-size:11.5px;letter-spacing:.5px}
-  td{padding:9px;border-bottom:1px solid #eee;vertical-align:top}
-  tr:nth-child(even) td{background:#fafafa}
+  body{font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;padding:28px 20px;font-size:14px}
+  .page{max-width:1080px;margin:0 auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 36px rgba(45,88,130,.08);padding:0 0 40px;border-radius:14px;overflow:hidden}
+  .cover{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:#edf5fc;color:var(--ink);padding:34px 40px;border-bottom:1px solid #dce9f4}
+  .cover h1{width:50vw;font-family:"Alibaba PuHuiTi 2.0","Alibaba PuHuiTi 3.0","Alibaba PuHuiTi","阿里巴巴普惠体","PingFang SC","Microsoft YaHei",sans-serif;font-size:4.235vw;font-weight:700;line-height:1.35;white-space:nowrap}
+  .cover .en{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:9px}
+  .cover-meta{position:absolute;top:50%;right:40px;transform:translateY(-50%);flex:none;border:1px solid #d8e6f2;border-radius:8px;background:#fff;padding:8px 14px;color:var(--muted);font-size:12px;line-height:1.8}
+  .cover-meta strong{display:block;color:var(--green);font-size:18px;font-weight:600}
+  .body{padding:0 40px}
+  h2{font-size:16px;font-weight:700;margin:34px 0 12px;padding:0 0 0 12px;border-left:3px solid var(--accent);line-height:1.35}
+  h3{font-size:13px;font-weight:600;margin:16px 0 6px;color:var(--ink)}
+  p.note{font-size:12px;color:var(--muted);margin:10px 0}
+  .table-wrap{width:100%;overflow-x:auto;margin:10px 0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 3px 12px rgba(45,88,130,.045)}
+  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  th{background:#eaf3fb;color:var(--ink);font-weight:600;padding:11px 12px;text-align:left;font-size:12px;border-bottom:1px solid #d9e6f1}
+  td{padding:10px 12px;border-bottom:1px solid #e6edf4;vertical-align:top}
+  tbody tr:nth-child(even) td{background:#f7fafd}
+  tbody tr:last-child td{border-bottom:0}
   th.c,td.c{text-align:center}
-  td.price{font-weight:700;color:#c00;white-space:nowrap}
-  td.half{font-weight:700;color:#111;white-space:nowrap}
-  .free{color:#090;font-weight:700}
-  .yes{color:#090}
-  .no{color:#c00}
-  .add{color:#c60}
-  .tag{display:inline-block;font-size:10px;padding:0 5px;border-radius:2px;background:#eee;color:#666}
-  .tag.f{background:#e8f6e8;color:#090}
-  .tag.h{background:#ffe8e8;color:#c00}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
-  .card{border:1px solid #e5e5e5;border-radius:5px;padding:12px 13px;font-size:12px}
-  .card .t{font-weight:700;font-size:13px;margin-bottom:2px}
-  .card .d{font-size:11px;color:#888;margin-bottom:9px}
-  .card ul{list-style:none;font-size:11.5px;color:#555;line-height:1.65}
-  .card li::before{content:"· ";color:#bbb}
-  .card ul.y li::before{content:"✓ ";color:#090}
-  .card ul.n li::before{content:"✕ ";color:#c00}
-  .tip{background:#f4faf4;border-left:3px solid #090;padding:10px 13px;font-size:12px;color:#2a5c2a;margin:10px 0}
-  .warn{background:#fff5f5;border-left:3px solid #c00;padding:10px 13px;font-size:12px;color:#8a2020;margin:10px 0}
-
-  /* ===== 字体试打 ===== */
-  .preview-box{margin:14px 0 10px;border:1px solid #ddd;border-radius:6px;padding:16px;background:#fcfcfc}
-  .preview-box .label{font-size:11px;color:#888;margin-bottom:6px}
-  .preview-box select{padding:8px;border:1px solid #ccc;border-radius:4px;margin-bottom:10px;font-size:14px}
-  .preview-box input{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:4px;font-size:14px;box-sizing:border-box}
-  .preview-box .sizebar{display:flex;align-items:center;gap:8px;margin-top:10px}
-  .preview-box .sizebar button{padding:5px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;line-height:1}
-  .preview-box .sizebar button:hover{background:#f0f0f0}
-  .preview-box .sizebar .val{font-size:12px;color:#888;min-width:76px;text-align:center}
-  .preview-box .show{margin-top:12px;padding:14px;background:#fafafa;border-radius:4px;min-height:60px;font-size:40px;line-height:1.6;word-break:break-all;font-family:'xiaozhitiao',sans-serif;transition:font-size .1s}
-
-  @media print{body{background:#fff;padding:0}.page{box-shadow:none}.cover,th{background:#111!important;-webkit-print-color-adjust:exact}}
+  td.price{font-weight:700;color:#b74e3b;white-space:nowrap}
+  td.half{font-weight:700;color:#8b6420;white-space:nowrap}
+  .free{color:var(--green);font-weight:700}
+  .yes{color:var(--green)}
+  .no{color:#b74e3b}
+  .add{color:#8b6420}
+  .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;background:#eef3f8;color:#536b81}
+  .tag.f{background:var(--green-soft);color:var(--green)}
+  .tag.h{background:var(--danger-soft);color:#b74e3b}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+  .card{border:1px solid var(--line);border-top:3px solid #a9c8e3;border-radius:8px;padding:15px 16px;font-size:12px;background:#fff;box-shadow:0 3px 12px rgba(45,88,130,.045)}
+  .card:nth-child(2){border-top-color:#79a8d1}
+  .card:nth-child(3){border-top-color:#5488ba}
+  .card:nth-child(4){border-top-color:var(--accent)}
+  .card .t{font-weight:700;font-size:14px;margin-bottom:3px}
+  .card .d{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .card ul{list-style:none;font-size:12px;color:#4d6072;line-height:1.7}
+  .card ul+ul{margin-top:5px}
+  .card li::before{content:"· ";color:#a9b8c7}
+  .card ul.y li::before{content:"✓ ";color:var(--green)}
+  .card ul.n li::before{content:"× ";color:#b74e3b}
+  .tip,.warn{padding:12px 15px;font-size:12px;margin:12px 0;border-radius:0 5px 5px 0}
+  .tip{background:var(--green-soft);border-left:3px solid var(--green);color:#345d80}
+  .warn{background:var(--danger-soft);border-left:3px solid var(--danger);color:#854538}
+  .preview-box{margin:14px 0 10px;border:1px solid var(--line);border-radius:9px;padding:18px;background:#fff;box-shadow:0 4px 16px rgba(45,88,130,.055)}
+  .preview-fields{display:grid;grid-template-columns:minmax(190px,.75fr) minmax(0,1.5fr);gap:14px}
+  .preview-field{display:block;min-width:0}
+  .preview-box .label,.size-label{display:block;font-size:11px;font-weight:600;color:#657b91;margin-bottom:6px}
+  .preview-box select,.preview-box input[type="text"]{display:block;width:100%;height:42px;padding:9px 11px;border:1px solid #ccdae8;border-radius:4px;background:#fff;color:var(--ink);font:inherit}
+  .preview-box .sizebar{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .preview-box .size-label{flex:none;margin:0}
+  .preview-box .sizebar input[type="range"]{flex:1;min-width:0;padding:0;border:0;accent-color:var(--forest);cursor:pointer}
+  .preview-box .sizebar button{padding:7px 12px;border:1px solid #ccdae8;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:12px}
+  .preview-box .sizebar button:hover{background:#edf4fa}
+  .preview-box .sizebar .val{font-size:12px;color:var(--muted);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+  .preview-box .show{margin-top:14px;padding:18px;background:#f6faff;border:1px solid #e3edf6;border-radius:6px;min-height:82px;font-size:40px;line-height:1.5;word-break:break-all;font-family:'xiaozhitiao',sans-serif;transition:font-size .1s}
+  :focus-visible{outline:3px solid rgba(57,125,183,.35);outline-offset:2px}
+  @media(min-width:1681px){.cover-meta{position:static;transform:none;margin-left:auto}}
+  @media(min-width:2160px){.page{max-width:calc(50vw + 80px)}}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.table-wrap table{min-width:720px}}
+  @media(max-width:700px){
+    body{padding:12px}
+    .page{border-radius:7px;padding-bottom:24px}
+    .cover{align-items:flex-start;padding:24px 20px;gap:16px}
+    .cover .en{font-size:10px;letter-spacing:1px}
+    .cover-meta{padding:7px 10px;font-size:10px}
+    .cover-meta strong{font-size:16px}
+    .body{padding:0 18px}
+    h2{margin-top:27px;font-size:15px}
+    .preview-fields{grid-template-columns:1fr;gap:10px}
+    .preview-box{padding:14px}
+    .preview-box .sizebar{gap:8px}
+    .preview-box .size-label{max-width:55px;line-height:1.25}
+    .preview-box .show{padding:14px;min-height:68px}
+  }
+  @media(max-width:420px){
+    .cover{display:block}
+    .cover-meta{position:static;transform:none;display:flex;align-items:center;gap:8px;width:max-content;border:1px solid #dce9df;margin-top:14px;padding:6px 10px}
+    .cover-meta strong{font-size:14px}
+  }
+  @media(max-width:540px){
+    .cards{grid-template-columns:1fr}
+  }
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;border-radius:0}.cover,th{background:var(--ink)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="cover">
-    <h1>字库样式预览与授权报价表</h1>
-    <div class="en">FONT LICENSE PRICING · 14 款字体 / 4 档授权</div>
+    <div>
+      <h1>字库样式预览与授权报价表</h1>
+      <div class="en">FONT LICENSE PRICING · 字体授权参考</div>
+    </div>
+    <div class="cover-meta"><strong>14 款字体</strong>4 档授权 · 永久使用</div>
   </div>
   <div class="body">
 
     <h2>一、字体预览</h2>
     <div class="preview-box">
-      <div class="label">选择字体 ↓</div>
-      <select id="fontSelect">
-        <option value="'xiaozhitiao',sans-serif">鸿雷小纸条青春体</option>
-        <option value="'banshu',sans-serif">鸿雷板书简体</option>
-        <option value="'xingshu',sans-serif">鸿雷行书简体</option>
-        <option value="'zhuoshu',sans-serif">鸿雷拙书简体</option>
-      </select>
-      <div class="label">输入你想预览的文字 ↓</div>
-      <input type="text" id="fontInput" placeholder="在这里打字，下方实时预览…" value="鸿雷字记">
+      <div class="preview-fields">
+        <label class="preview-field" for="fontSelect">
+          <span class="label">选择字体</span>
+          <select id="fontSelect">
+            <option value="'xiaozhitiao',sans-serif">鸿雷小纸条青春体</option>
+            <option value="'banshu',sans-serif">鸿雷板书简体</option>
+            <option value="'xingshu',sans-serif">鸿雷行书简体</option>
+            <option value="'zhuoshu',sans-serif">鸿雷拙书简体</option>
+          </select>
+        </label>
+        <label class="preview-field" for="fontInput">
+          <span class="label">输入预览文字</span>
+          <input type="text" id="fontInput" placeholder="在这里打字，下方实时预览…" value="鸿雷字记">
+        </label>
+      </div>
       <div class="sizebar">
-        <button type="button" id="sizeDown" title="缩小">A−</button>
-        <button type="button" id="sizeUp" title="放大">A+</button>
+        <label class="size-label" for="sizeSlider">预览字号</label>
+        <input type="range" id="sizeSlider" min="16" max="150" step="2" value="40" aria-label="预览字号">
         <button type="button" id="sizeReset" title="复位">复位</button>
         <span class="val" id="sizeVal">40px</span>
       </div>
@@ -139,6 +185,7 @@
     </div>
 
     <h2>三、价格总表<span style="font-size:11px;color:#c00;font-weight:400">（唯一价格来源）</span></h2>
+    <div class="table-wrap">
     <table>
       <tr>
         <th style="width:24%">字体</th>
@@ -161,19 +208,21 @@
       <tr><td>B8 鸿雷元宋体</td><td class="c half">49</td><td class="c price">99</td><td class="c price">239</td><td class="c price">988</td></tr>
       <tr><td>B9 鸿雷舒金体</td><td class="c half">79</td><td class="c price">158</td><td class="c price">299</td><td class="c price">1,288</td></tr>
       <tr><td>B10 鸿雷百样字集</td><td class="c half">129</td><td class="c price">258</td><td class="c price">688</td><td class="c price">1988</td></tr>
-      <tr style="background:#fffbea"><td><b>付费10款打包</b></td><td class="c">399</td><td class="c price">799</td><td class="c price">1499</td><td class="c">2588</td></tr>
-      <tr style="background:#fffbea"><td><b>14款全库</b></td><td class="c">399</td><td class="c price">799</td><td class="c price">1499</td><td class="c">2588</td></tr>
+      <tr style="background:#f0f6fc"><td><b>付费10款打包</b></td><td class="c">399</td><td class="c price">799</td><td class="c price">1499</td><td class="c">2588</td></tr>
+      <tr style="background:#f0f6fc"><td><b>14款全库</b></td><td class="c">399</td><td class="c price">799</td><td class="c price">1499</td><td class="c">2588</td></tr>
     </table>
+    </div>
     <p class="note">单位：元/款/永久授权（非年费）。</p>
 
     <h2>四、使用场景（21个场景×4档）</h2>
+    <div class="table-wrap">
     <table>
       <tr>
         <th style="width:34%">使用场景</th>
         <th class="c">个人非商用</th><th class="c">个人商用</th>
         <th class="c">工作室商用</th><th class="c">企业商用</th>
       </tr>
-      <tr><td colspan="5" style="background:#eee;font-weight:600;font-size:11.5px">线上传播类</td></tr>
+      <tr><td colspan="5" style="background:#eaf3fb;font-weight:600;font-size:11.5px">线上传播类</td></tr>
       <tr><td>社交平台配图、短视频字幕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>公众号、自媒体文章配图</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>个人网店商品主图、详情页</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
@@ -181,7 +230,7 @@
       <tr><td>企业官方账号内容</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>网站 / APP 界面文字</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td></tr>
       <tr><td>游戏内文字</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td></tr>
-      <tr><td colspan="5" style="background:#eee;font-weight:600;font-size:11.5px">印刷与线下类</td></tr>
+      <tr><td colspan="5" style="background:#eaf3fb;font-weight:600;font-size:11.5px">印刷与线下类</td></tr>
       <tr><td>个人海报、明信片、手账素材</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>线下小规模印刷（≤500 份）</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>书籍封面、内文排版</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
@@ -189,7 +238,7 @@
       <tr><td>门店招牌、灯箱、导视系统</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>影视剧、综艺字幕内用字</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>户外大型广告、展会主视觉</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-      <tr><td colspan="5" style="background:#eee;font-weight:600;font-size:11.5px">品牌核心类</td></tr>
+      <tr><td colspan="5" style="background:#eaf3fb;font-weight:600;font-size:11.5px">品牌核心类</td></tr>
       <tr><td>产品包装、瓶身、礼盒</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>品牌 VI、视觉识别系统</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
       <tr><td>商标 / LOGO 注册</td><td class="c no">✕</td><td class="c no">✕</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
@@ -197,6 +246,7 @@
       <tr><td>再授权、分发、转售</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td></tr>
       <tr><td>二次修改后以新名称发布</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td><td class="c no">✕</td></tr>
     </table>
+    </div>
     <p class="note">A线免费4款：除了商标注册跟内嵌之外，均可免费使用，不受档位限制。个人使用档仅开放3项：社交平台配图与短视频字幕、公众号与自媒体文章配图、个人海报与明信片手账素材。个人商用档在此基础上增开网店主图、付费广告、线下印刷、书籍排版、杂志出版物、产品包装、品牌 VI。工作室商用档再增开企业官方账号、门店招牌导视、影视字幕、户外广告、商标 / LOGO 注册。网站 / APP 界面文字、游戏内文字、全媒体全渠道投放仅企业商用可用。再授权、转售、二次改名发布四档一律禁止。</p>
     <p class="note"><b>档位差异提示：</b>个人使用 → 个人商用 → 工作室商用 → 企业商用，可用场景逐级增加。</p>
 
@@ -218,15 +268,14 @@
   const sel   = document.getElementById('fontSelect');
   const input = document.getElementById('fontInput');
   const show  = document.getElementById('fontShow');
-  const upBtn = document.getElementById('sizeUp');
-  const downBtn = document.getElementById('sizeDown');
+  const sizeSlider = document.getElementById('sizeSlider');
   const resetBtn = document.getElementById('sizeReset');
   const sizeVal = document.getElementById('sizeVal');
 
-  const DEFAULT_SIZE = 40, MIN_SIZE = 16, MAX_SIZE = 96, STEP = 4;
-  let curSize = DEFAULT_SIZE;
+  const DEFAULT_SIZE = 40;
 
   function applySize(){
+    const curSize = Number(sizeSlider.value);
     show.style.fontSize = curSize + 'px';
     sizeVal.textContent = curSize + 'px';
   }
@@ -234,9 +283,8 @@
     show.style.fontFamily = sel.value;
     show.textContent = input.value || ' ';
   }
-  upBtn.addEventListener('click', function(){ curSize = Math.min(MAX_SIZE, curSize + STEP); applySize(); });
-  downBtn.addEventListener('click', function(){ curSize = Math.max(MIN_SIZE, curSize - STEP); applySize(); });
-  resetBtn.addEventListener('click', function(){ curSize = DEFAULT_SIZE; applySize(); });
+  sizeSlider.addEventListener('input', applySize);
+  resetBtn.addEventListener('click', function(){ sizeSlider.value = DEFAULT_SIZE; applySize(); });
   sel.addEventListener('change', update);
   input.addEventListener('input', update);
   applySize();
